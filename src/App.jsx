@@ -19,7 +19,7 @@ const computeScore = (src) => {
 
     // 2pt built-in APIs
     const twoPt = [
-        'console.log', 'console.error', 'document\\.', 'window\\.', 'fetch\\(', 'setTimeout', 'setInterval', 'addEventListener', 'JSON.parse', 'JSON.stringify', 'localStorage', 'Array.from', 'Object.keys', 'Math\\.', 'Date\\.', 'let', 'var'
+        'console.log', 'console.error', 'document\\.', 'window\\.', 'fetch\\(', 'setTimeout', 'setInterval', 'addEventListener', 'JSON.parse', 'JSON.stringify', 'localStorage', 'Array.from', 'Object.keys', 'Math\\.', 'Date\\.'
     ];
     twoPt.forEach(s => { if (new RegExp(s, 'g').test(src)) score += 2; });
 
