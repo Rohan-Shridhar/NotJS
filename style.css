@@ -19,12 +19,7 @@
 * {
   box-sizing: border-box;
 }
-.status-text {
-  font-family: 'Fira Code', monospace;
-  font-size: 22px;
-  color: #00ffcc;
-  letter-spacing: 1px;
-}
+
 html,
 body {
   height: 100%;
@@ -245,7 +240,7 @@ button:disabled {
 }
 
 .success-200 {
-  font-family: "Syne", sans-serif;
+  font-family: "Fira Code", sans-serif;
   font-size: 4rem;
   color: #000;
   line-height: 1;
@@ -273,7 +268,7 @@ button:disabled {
 }
 
 .error-heading {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Fira Code", sans-serif;
   font-size: 2rem;
   color: var(--error-red);
   margin-bottom: 5px;
