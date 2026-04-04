@@ -78,7 +78,7 @@ const ErrorScreen = ({ onReset }) => {
             </div>
 
             <div className="confidence">
-                <div className="confidence-label">99.99% NOT JavaScript</div>
+                <div className="confidence-label">IDENTITY VERIFIED: 99.99% NOT JAVASCRIPT</div>
                 <div className="confidence-bar">
                     <div className="confidence-inner" style={{ width: fill }} />
                 </div>
@@ -95,7 +95,7 @@ const ErrorScreen = ({ onReset }) => {
                 <div className="fake-modal">
                     <div className="fake-modal-card">
                         <div>Initiating conversion...</div>
-                        <div style={{marginTop:8,opacity:0.9,fontSize:'0.92rem'}}>Redirecting to conversion engine...</div>
+                        <div style={{ marginTop: 8, opacity: 0.9, fontSize: '0.92rem' }}>Redirecting to conversion engine...</div>
                     </div>
                 </div>
             )}

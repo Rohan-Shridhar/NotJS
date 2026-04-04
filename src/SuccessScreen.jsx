@@ -17,11 +17,10 @@ const SuccessScreen = ({ onReset }) => {
     return (
         <section className={"success-card " + (mounted ? 'enter' : '')}>
             <div className="success-200">{typed}</div>
-            <div className="check">✓</div>
             <div className="success-title">JavaScript Detected Successfully</div>
             <div className="success-sub">Excellent choice. Superior language.</div>
 
-            <div style={{marginTop:16}}>
+            <div style={{ marginTop: 16 }}>
                 <button className="analyze-btn active" onClick={onReset}>Analyze Again</button>
             </div>
         </section>
