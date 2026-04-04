@@ -19,7 +19,12 @@
 * {
   box-sizing: border-box;
 }
-
+.status-text {
+  font-family: 'Fira Code', monospace;
+  font-size: 22px;
+  color: #00ffcc;
+  letter-spacing: 1px;
+}
 html,
 body {
   height: 100%;
