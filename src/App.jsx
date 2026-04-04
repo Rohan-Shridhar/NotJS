@@ -12,13 +12,60 @@ const App = () => {
         setState('analyzing');
     };
 
+    const computeScore = (src) => {
+        if (!src || !src.trim()) return -100; // empty => not-js
+        let score = 0;
+
+        // 1pt keywords/syntax
+        const onePt = [
+            'const','let','var','function','=>','async','await','typeof','undefined','null','NaN','this','new','class','import','export','require','module.exports','prototype','Promise','callback'
+        ];
+        onePt.forEach(tok => {
+            try{
+                const re = tok.includes('=>') || tok.includes('.') || tok.includes('module') ? new RegExp(escapeRegExp(tok),'g') : new RegExp('\\b' + escapeRegExp(tok) + '\\b','g');
+                if (re.test(src)) score += 1;
+            } catch(e){}
+        });
+
+        // 2pt built-in APIs
+        const twoPt = [
+            'console.log','console.error','document\\.','window\\.','fetch\\(','setTimeout','setInterval','addEventListener','JSON.parse','JSON.stringify','localStorage','Array.from','Object.keys','Math\\.','Date\\.'
+        ];
+        twoPt.forEach(s => { if (new RegExp(s,'g').test(src)) score += 2; });
+
+        // 2pt syntax patterns
+        const patterns = [
+            /\w+\s*=>\s*/g, // arrow
+            /`[^`]*`/g, // template
+            /(?:const|let)\s*\{?\s*/g, // destructuring (approx)
+            /\.\.\.\w+/g, // spread
+            /\?\./g, // optional chaining
+            /\?\s*[^:\n]+\s*:/g // ternary
+        ];
+        patterns.forEach(re => { if (re.test(src)) score += 2; });
+
+        // anti-patterns deduct 3
+        const anti = [
+            /\bdef\s+\w+\s*:/g, /\bprint\s*\(/g, /\belif\b/g, /\bimport\s+numpy\b/g, /\bimport\s+pandas\b/g, /:\s*\n/g,
+            /public\s+static/g, /System\.out/g, /\bvoid\s+main\b/g, /#include\b/g, /\bcout\b/g,
+            /<\?php/g, /\becho\b/g, /\$\w+/g,
+            /\bputs\b/g, /\bend\b/g,
+            /fn\s+main\b/g, /println!\b/g, /let\s+mut\b/g
+        ];
+        anti.forEach(re => { if (re.test(src)) score -= 3; });
+
+        return score;
+    };
+
+    // utility to escape string for RegExp
+    const escapeRegExp = (string) => {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    };
+
     const handleComplete = () => {
-        // detection: check for exact substring 'console.log'
-        if (code.includes('console.log')) {
-            setState('result-js');
-        } else {
-            setState('result-notjs');
-        }
+        const s = computeScore(code || '');
+        if (s >= 3) setState('result-js');
+        else setState('result-notjs');
     };
 
     const reset = () => {
