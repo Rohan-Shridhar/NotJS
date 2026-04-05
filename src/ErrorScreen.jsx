@@ -73,7 +73,12 @@ const ErrorScreen = ({ onReset }) => {
             <div className="error-sub">Cannot process non-JavaScript input</div>
 
             <div className="json-block">
-                <button className="copy-btn">Copy</button>
+                <button
+                className="copy-btn"
+                onClick={() => navigator.clipboard.writeText(JSON.stringify(payload, null, 2))}
+                >
+                    Copy
+                </button>
                 <pre>{JSON.stringify(payload, null, 2)}</pre>
             </div>
 
