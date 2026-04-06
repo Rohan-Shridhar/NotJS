@@ -300,6 +300,7 @@ button:disabled {
   padding: 4px 8px;
   font-size: 0.7rem;
   border-radius: 4px;
+  cursor: pointer;
 }
 
 .confidence-label {
