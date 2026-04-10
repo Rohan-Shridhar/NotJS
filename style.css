@@ -288,6 +288,8 @@ button:disabled {
   color: #111;
   position: relative;
   margin-bottom: 20px;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .copy-btn {
@@ -301,6 +303,17 @@ button:disabled {
   font-size: 0.7rem;
   border-radius: 4px;
   cursor: pointer;
+}
+
+.json-block pre {
+  margin: 0;
+  padding-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .confidence-label {
@@ -320,6 +333,17 @@ button:disabled {
 .confidence-inner {
   height: 100%;
   background: #000;
+}
+
+.error-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error-actions .analyze-btn {
+  flex: 1 1 180px;
 }
 
 /* Status Bar */
