@@ -89,7 +89,7 @@ const ErrorScreen = ({ onReset }) => {
                 </div>
             </div>
 
-            <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+            <div className="error-actions">
                 <button className="analyze-btn active" onClick={handleTryAgain} disabled={!!toastTimer}>Try Again</button>
                 <button className="analyze-btn" onClick={handleConvert} disabled={!!modalTimer}>Convert to JavaScript</button>
             </div>
