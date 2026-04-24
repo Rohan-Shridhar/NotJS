@@ -4,6 +4,9 @@
 
 A dead-serious code analyzer that does exactly one thing — detect whether your code is JavaScript or not.
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/be91fb18-a085-4be5-9f08-c40640b3172c" />
+
+
 ## Features
 - Fake terminal analysis with fake logs
 - Scoring engine based on JS keywords, APIs, and vibes
